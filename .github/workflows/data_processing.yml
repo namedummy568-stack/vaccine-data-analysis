@@ -1,0 +1,26 @@
+name: Data Processing Workflow
+
+on:
+  push:
+    paths:
+      - 'src/analyze_phase2.py'
+
+jobs:
+  run_analysis:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: '3.x'
+    - name: Install dependencies
+      run: |
+        pip install pandas numpy scipy
+    - name: Run analysis script
+      run: python src/analyze_phase2.py
+    - name: Upload report artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: phase2-report
+        path: phase2_report.pdf
