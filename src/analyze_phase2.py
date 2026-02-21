@@ -18,7 +18,7 @@ def fit_model(data):
     y_data = np.array(data['response'])
 
     # Initial guess for parameters (L, x0, k)
-    p0 = [max(y_data), np.median(x_data), 1]
+    p0 = [max(y_data), np.median(x_data), 1.5] # Updated k parameter
 
     params, cov = curve_fit(sigmoid, x_data, y_data, p0)
     return params
